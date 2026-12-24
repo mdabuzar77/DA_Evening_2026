@@ -1,0 +1,25 @@
+-- DAY 8: Logical Opretor, Between, In 
+USE students;
+-- SELECT * FROM Students;
+-- SELECT * FROM students WHERE age >=15 AND city = 'malegaon';
+-- SELECT * FROM students WHERE city IN ('malegaon','nashik');
+-- SELECT * FROM students;
+-- UPDATE students SET FEES = 5000 WHERE student_id = 1;
+-- UPDATE students SET FEES = 6000 WHERE student_id = 2;
+-- UPDATE students SET FEES = 4500 WHERE student_id = 3;
+-- UPDATE students SET FEES = 6500 WHERE student_id = 5;
+-- SELECT * FROM students;
+-- UPDATE students SET FEES = 35000 WHERE student_id = 6;
+-- UPDATE students SET FEES = 5500 WHERE student_id = 7;
+-- UPDATE students SET FEES = 4300 WHERE student_id = 8;
+-- UPDATE students SET FEES = 7000 WHERE student_id = 9;
+-- UPDATE students SET FEES = 4000 WHERE student_id = 10;
+-- SELECT * FROM students;
+-- SELECT * FROM students WHERE fees BETWEEN 4500 AND 6500;
+-- SELECT * FROM students WHERE age BETWEEN 15 AND 17;
+-- SELECT student_name,city FROM students WHERE city IN ('Pune','Nashik');
+-- SELECT * FROM students WHERE city = 'Malegaon' AND FEES > 5000;
+-- SELECT * FROM students WHERE city NOT IN ('Mumbai');
+-- SELECT * FROM students WHERE fees NOT BETWEEN 4500 AND 6500;
+-- SELECT * FROM students WHERE (city ='Malegaon' OR city = 'Pune') AND age >=15;
+-- SELECT * FROM students WHERE city = 'Malegaon' AND age >= 15;

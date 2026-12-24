@@ -1,0 +1,186 @@
+-- Day:10 ORDER BY LIMIT AND EXPRESSION.
+-- Use students;
+-- SELECT * FROM students;
+/*INSERT INTO students (student_name, class, age, city, email, mobile_no, admission_date, FEES, gender) VALUES
+('Aarav Sharma', '10th', 15, 'Mumbai', 'aarav.sharma@example.com', '9876543210', '2026-06-01', 15000, 'Male'),
+('Ananya Verma', '10th', 15, 'Pune', 'ananya.verma@example.com', '9876543211', '2026-06-01', 15000, 'Female'),
+('Rohan Patil', '12th', 17, 'Nashik', NULL, '9876543212', '2026-06-02', 20000, 'Male'),
+('Priya Deshmukh', '11th', 16, 'Nagpur', 'priya.deshmukh@example.com', '9876543213', '2026-06-02', 18000, 'Female'),
+('Kabir Khan', '10th', 15, 'Malegaon', 'kabir.khan@example.com', '9876543214', '2026-06-03', 15000, 'Male'),
+('Sneha Joshi', '9th', 14, 'Pune', NULL, '9876543215', '2026-06-03', 12000, 'Female'),
+('Aditya Kulkarni', '12th', 17, 'Mumbai', 'aditya.k@example.com', '9876543216', '2026-06-04', 20000, 'Male'),
+('Pooja Nair', '11th', 16, 'Thane', 'pooja.nair@example.com', '9876543217', '2026-06-04', 18000, 'Female'),
+('Vihaan Singh', '10th', 15, 'Delhi', 'vihaan.singh@example.com', '9876543218', '2026-06-05', 15000, 'Male'),
+('Isha Gupta', '12th', 17, 'Indore', NULL, '9876543219', '2026-06-05', 20000, 'Female'),
+('Arjun Mehta', '9th', 14, 'Surat', 'arjun.mehta@example.com', '9876543220', '2026-06-06', 12000, 'Male'),
+('Kavya Reddy', '11th', 16, 'Hyderabad', 'kavya.reddy@example.com', '9876543221', '2026-06-06', 18000, 'Female'),
+('Siddharth Jain', '10th', 15, 'Jaipur', 'siddharth.j@example.com', '9876543222', '2026-06-07', 15000, 'Male'),
+('Neha Yadav', '12th', 18, 'Lucknow', NULL, '9876543223', '2026-06-07', 20000, 'Female'),
+('Aryan Shaikh', '11th', 16, 'Malegaon', 'aryan.shaikh@example.com', '9876543224', '2026-06-08', 18000, 'Male'),
+('Diya Patel', '10th', 15, 'Ahmedabad', 'diya.patel@example.com', '9876543225', '2026-06-08', 15000, 'Female'),
+('Manish Tiwari', '9th', 14, 'Bhopal', 'manish.t@example.com', '9876543226', '2026-06-09', 12000, 'Male'),
+('Riya Chavan', '12th', 17, 'Kolhapur', NULL, '9876543227', '2026-06-09', 20000, 'Female'),
+('Devansh Mishra', '10th', 15, 'Kanpur', 'devansh.m@example.com', '9876543228', '2026-06-10', 15000, 'Male'),
+('Sakshi Shinde', '11th', 16, 'Satara', 'sakshi.shinde@example.com', '9876543229', '2026-06-10', 18000, 'Female'),
+('Yash Pawar', '12th', 17, 'Nashik', 'yash.pawar@example.com', '9876543230', '2026-06-11', 20000, 'Male'),
+('Tanvi Gokhale', '9th', 14, 'Pune', NULL, '9876543231', '2026-06-11', 12000, 'Female'),
+('Karan Malhotra', '10th', 15, 'Chandigarh', 'karan.m@example.com', '9876543232', '2026-06-12', 15000, 'Male'),
+('Meera Iyer', '11th', 16, 'Chennai', 'meera.iyer@example.com', '9876543233', '2026-06-12', 18000, 'Female'),
+('Nikhil Jadhav', '12th', 18, 'Aurangabad', 'nikhil.j@example.com', '9876543234', '2026-06-13', 20000, 'Male'),
+('Swati Kulkarni', '10th', 15, 'Solapur', NULL, '9876543235', '2026-06-13', 15000, 'Female'),
+('Harsh Vardhan', '9th', 14, 'Patna', 'harsh.v@example.com', '9876543236', '2026-06-14', 12000, 'Male'),
+('Simran Kaur', '11th', 16, 'Amritsar', 'simran.kaur@example.com', '9876543237', '2026-06-14', 18000, 'Female'),
+('Omkar Sawant', '10th', 15, 'Mumbai', 'omkar.sawant@example.com', '9876543238', '2026-06-15', 15000, 'Male'),
+('Nandini Rao', '12th', 17, 'Bengaluru', NULL, '9876543239', '2026-06-15', 20000, 'Female'),
+('Zaid Ansari', '11th', 16, 'Malegaon', 'zaid.ansari@example.com', '9876543240', '2026-06-16', 18000, 'Male'),
+('Pallavi More', '9th', 14, 'Jalgaon', 'pallavi.more@example.com', '9876543241', '2026-06-16', 12000, 'Female'),
+('Pranav Deshpande', '12th', 17, 'Nagpur', 'pranav.d@example.com', '9876543242', '2026-06-17', 20000, 'Male'),
+('Komal Gaikwad', '10th', 15, 'Ahmednagar', NULL, '9876543243', '2026-06-17', 15000, 'Female'),
+('Saurabh Kale', '11th', 16, 'Amravati', 'saurabh.kale@example.com', '9876543244', '2026-06-18', 18000, 'Male'),
+('Aishwarya Bhosale', '12th', 17, 'Sangli', 'aishwarya.b@example.com', '9876543245', '2026-06-18', 20000, 'Female'),
+('Tushar Bansal', '10th', 15, 'Noida', 'tushar.bansal@example.com', '9876543246', '2026-06-19', 15000, 'Male'),
+('Shruti Tiwari', '9th', 14, 'Varanasi', NULL, '9876543247', '2026-06-19', 12000, 'Female'),
+('Faizan Qureshi', '11th', 16, 'Bhopal', 'faizan.q@example.com', '9876543248', '2026-06-20', 18000, 'Male'),
+('Mrunal Thakur', '12th', 18, 'Dhule', 'mrunal.t@example.com', '9876543249', '2026-06-20', 20000, 'Female'),
+('Abhishek Pandey', '10th', 15, 'Prayagraj', 'abhishek.p@example.com', '9876543250', '2026-06-21', 15000, 'Male'),
+('Gauri Gokhale', '11th', 16, 'Pune', NULL, '9876543251', '2026-06-21', 18000, 'Female'),
+('Varun Chauhan', '9th', 14, 'Dehradun', 'varun.c@example.com', '9876543252', '2026-06-22', 12000, 'Male'),
+('Bhavna Soni', '12th', 17, 'Udaipur', 'bhavna.soni@example.com', '9876543253', '2026-06-22', 20000, 'Female'),
+('Chetan Kadam', '10th', 15, 'Thane', 'chetan.kadam@example.com', '9876543254', '2026-06-23', 15000, 'Male'),
+('Jyoti Kumari', '11th', 16, 'Ranchi', NULL, '9876543255', '2026-06-23', 18000, 'Female'),
+('Akash Saxena', '12th', 17, 'Agra', 'akash.saxena@example.com', '9876543256', '2026-06-24', 20000, 'Male'),
+('Divya Menon', '10th', 15, 'Kochi', 'divya.menon@example.com', '9876543257', '2026-06-24', 15000, 'Female'),
+('Mayur Sonawane', '9th', 14, 'Nashik', 'mayur.s@example.com', '9876543258', '2026-06-25', 12000, 'Male'),
+('Nisha Rathod', '12th', 17, 'Rajkot', NULL, '9876543259', '2026-06-25', 20000, 'Female');*/
+
+-- SELECT * FROM students;
+-- DROP TABLE IF EXISTS students;
+-- CREATE TABLE students (
+--     student_id INT PRIMARY KEY AUTO_INCREMENT,
+--     student_name VARCHAR(100) NOT NULL,
+--     class VARCHAR(20),
+--     age INT,
+--     city VARCHAR(50),
+--     email VARCHAR(100),
+--     mobile_no VARCHAR(15),
+--     admission_date DATE,
+--     FEES INT,
+--     gender VARCHAR(10)
+-- );
+/*INSERT INTO students (student_name, class, age, city, email, mobile_no, admission_date, FEES, gender) VALUES
+('Aarav Sharma', '10th', 15, 'Mumbai', 'aarav.sharma@example.com', '9876543201', '2026-06-01', 15000, 'Male'),
+('Ananya Verma', '10th', 15, 'Pune', 'ananya.verma@example.com', '9876543202', '2026-06-01', 15000, 'Female'),
+('Rohan Patil', '12th', 17, 'Nashik', NULL, '9876543203', '2026-06-02', 20000, 'Male'),
+('Priya Deshmukh', '11th', 16, 'Nagpur', 'priya.deshmukh@example.com', '9876543204', '2026-06-02', 18000, 'Female'),
+('Kabir Khan', '10th', 15, 'Malegaon', 'kabir.khan@example.com', '9876543205', '2026-06-03', 15000, 'Male'),
+('Sneha Joshi', '9th', 14, 'Pune', NULL, '9876543206', '2026-06-03', 12000, 'Female'),
+('Aditya Kulkarni', '12th', 17, 'Mumbai', 'aditya.k@example.com', '9876543207', '2026-06-04', 20000, 'Male'),
+('Pooja Nair', '11th', 16, 'Thane', 'pooja.nair@example.com', '9876543208', '2026-06-04', 18000, 'Female'),
+('Vihaan Singh', '10th', 15, 'Delhi', 'vihaan.singh@example.com', '9876543209', '2026-06-05', 15000, 'Male'),
+('Isha Gupta', '12th', 17, 'Indore', NULL, '9876543210', '2026-06-05', 20000, 'Female'),
+('Arjun Mehta', '9th', 14, 'Surat', 'arjun.mehta@example.com', '9876543211', '2026-06-06', 12000, 'Male'),
+('Kavya Reddy', '11th', 16, 'Hyderabad', 'kavya.reddy@example.com', '9876543212', '2026-06-06', 18000, 'Female'),
+('Siddharth Jain', '10th', 15, 'Jaipur', 'siddharth.j@example.com', '9876543213', '2026-06-07', 15000, 'Male'),
+('Neha Yadav', '12th', 18, 'Lucknow', NULL, '9876543214', '2026-06-07', 20000, 'Female'),
+('Aryan Shaikh', '11th', 16, 'Malegaon', 'aryan.shaikh@example.com', '9876543215', '2026-06-08', 18000, 'Male'),
+('Diya Patel', '10th', 15, 'Ahmedabad', 'diya.patel@example.com', '9876543216', '2026-06-08', 15000, 'Female'),
+('Manish Tiwari', '9th', 14, 'Bhopal', 'manish.t@example.com', '9876543217', '2026-06-09', 12000, 'Male'),
+('Riya Chavan', '12th', 17, 'Kolhapur', NULL, '9876543218', '2026-06-09', 20000, 'Female'),
+('Devansh Mishra', '10th', 15, 'Kanpur', 'devansh.m@example.com', '9876543219', '2026-06-10', 15000, 'Male'),
+('Sakshi Shinde', '11th', 16, 'Satara', 'sakshi.shinde@example.com', '9876543220', '2026-06-10', 18000, 'Female'),
+('Yash Pawar', '12th', 17, 'Nashik', 'yash.pawar@example.com', '9876543221', '2026-06-11', 20000, 'Male'),
+('Tanvi Gokhale', '9th', 14, 'Pune', NULL, '9876543222', '2026-06-11', 12000, 'Female'),
+('Karan Malhotra', '10th', 15, 'Chandigarh', 'karan.m@example.com', '9876543223', '2026-06-12', 15000, 'Male'),
+('Meera Iyer', '11th', 16, 'Chennai', 'meera.iyer@example.com', '9876543224', '2026-06-12', 18000, 'Female'),
+('Nikhil Jadhav', '12th', 18, 'Aurangabad', 'nikhil.j@example.com', '9876543225', '2026-06-13', 20000, 'Male'),
+('Swati Kulkarni', '10th', 15, 'Solapur', NULL, '9876543226', '2026-06-13', 15000, 'Female'),
+('Harsh Vardhan', '9th', 14, 'Patna', 'harsh.v@example.com', '9876543227', '2026-06-14', 12000, 'Male'),
+('Simran Kaur', '11th', 16, 'Amritsar', 'simran.kaur@example.com', '9876543228', '2026-06-14', 18000, 'Female'),
+('Omkar Sawant', '10th', 15, 'Mumbai', 'omkar.sawant@example.com', '9876543229', '2026-06-15', 15000, 'Male'),
+('Nandini Rao', '12th', 17, 'Bengaluru', NULL, '9876543230', '2026-06-15', 20000, 'Female'),
+('Zaid Ansari', '11th', 16, 'Malegaon', 'zaid.ansari@example.com', '9876543231', '2026-06-16', 18000, 'Male'),
+('Pallavi More', '9th', 14, 'Jalgaon', 'pallavi.more@example.com', '9876543232', '2026-06-16', 12000, 'Female'),
+('Pranav Deshpande', '12th', 17, 'Nagpur', 'pranav.d@example.com', '9876543233', '2026-06-17', 20000, 'Male'),
+('Komal Gaikwad', '10th', 15, 'Ahmednagar', NULL, '9876543234', '2026-06-17', 15000, 'Female'),
+('Saurabh Kale', '11th', 16, 'Amravati', 'saurabh.kale@example.com', '9876543235', '2026-06-18', 18000, 'Male'),
+('Aishwarya Bhosale', '12th', 17, 'Sangli', 'aishwarya.b@example.com', '9876543236', '2026-06-18', 20000, 'Female'),
+('Tushar Bansal', '10th', 15, 'Noida', 'tushar.bansal@example.com', '9876543237', '2026-06-19', 15000, 'Male'),
+('Shruti Tiwari', '9th', 14, 'Varanasi', NULL, '9876543238', '2026-06-19', 12000, 'Female'),
+('Faizan Qureshi', '11th', 16, 'Bhopal', 'faizan.q@example.com', '9876543239', '2026-06-20', 18000, 'Male'),
+('Mrunal Thakur', '12th', 18, 'Dhule', 'mrunal.t@example.com', '9876543240', '2026-06-20', 20000, 'Female'),
+('Abhishek Pandey', '10th', 15, 'Prayagraj', 'abhishek.p@example.com', '9876543241', '2026-06-21', 15000, 'Male'),
+('Gauri Gokhale', '11th', 16, 'Pune', NULL, '9876543242', '2026-06-21', 18000, 'Female'),
+('Varun Chauhan', '9th', 14, 'Dehradun', 'varun.c@example.com', '9876543243', '2026-06-22', 12000, 'Male'),
+('Bhavna Soni', '12th', 17, 'Udaipur', 'bhavna.soni@example.com', '9876543244', '2026-06-22', 20000, 'Female'),
+('Chetan Kadam', '10th', 15, 'Thane', 'chetan.kadam@example.com', '9876543245', '2026-06-23', 15000, 'Male'),
+('Jyoti Kumari', '11th', 16, 'Ranchi', NULL, '9876543246', '2026-06-23', 18000, 'Female'),
+('Akash Saxena', '12th', 17, 'Agra', 'akash.saxena@example.com', '9876543247', '2026-06-24', 20000, 'Male'),
+('Divya Menon', '10th', 15, 'Kochi', 'divya.menon@example.com', '9876543248', '2026-06-24', 15000, 'Female'),
+('Mayur Sonawane', '9th', 14, 'Nashik', 'mayur.s@example.com', '9876543249', '2026-06-25', 12000, 'Male'),
+('Nisha Rathod', '12th', 17, 'Rajkot', NULL, '9876543250', '2026-06-25', 20000, 'Female'),
+('Rajeshwari Patil', '10th', 15, 'Malegaon', 'rajeshwari.p@example.com', '9876543251', '2026-06-26', 15000, 'Female'),
+('Sanket Joshi', '11th', 16, 'Pune', 'sanket.joshi@example.com', '9876543252', '2026-06-26', 18000, 'Male'),
+('Ayesha Siddiqui', '12th', 17, 'Mumbai', NULL, '9876543253', '2026-06-27', 20000, 'Female'),
+('Tejas Deshmukh', '9th', 14, 'Nagpur', 'tejas.d@example.com', '9876543254', '2026-06-27', 12000, 'Male'),
+('Madhuri Pawar', '10th', 15, 'Nashik', 'madhuri.p@example.com', '9876543255', '2026-06-28', 15000, 'Female'),
+('Farhan Sheikh', '11th', 16, 'Malegaon', NULL, '9876543256', '2026-06-28', 18000, 'Male'),
+('Kiran Mane', '12th', 18, 'Kolhapur', 'kiran.mane@example.com', '9876543257', '2026-06-29', 20000, 'Male'),
+('Sonali Jadhav', '10th', 15, 'Satara', 'sonali.j@example.com', '9876543258', '2026-06-29', 15000, 'Female'),
+('Vivek Sharma', '9th', 14, 'Delhi', 'vivek.sharma@example.com', '9876543259', '2026-06-30', 12000, 'Male'),
+('Ankita Verma', '11th', 16, 'Jaipur', NULL, '9876543260', '2026-06-30', 18000, 'Female'),
+('Gaurav Kulkarni', '12th', 17, 'Pune', 'gaurav.k@example.com', '9876543261', '2026-07-01', 20000, 'Male'),
+('Ritika Singh', '10th', 15, 'Lucknow', 'ritika.singh@example.com', '9876543262', '2026-07-01', 15000, 'Female'),
+('Bilal Khan', '11th', 16, 'Malegaon', NULL, '9876543263', '2026-07-02', 18000, 'Male'),
+('Pratiksha Shinde', '9th', 14, 'Thane', 'pratiksha.s@example.com', '9876543264', '2026-07-02', 12000, 'Female'),
+('Hemant Patil', '12th', 17, 'Jalgaon', 'hemant.patil@example.com', '9876543265', '2026-07-03', 20000, 'Male'),
+('Vaishnavi Nair', '10th', 15, 'Mumbai', NULL, '9876543266', '2026-07-03', 15000, 'Female'),
+('Sumit Gupta', '11th', 16, 'Indore', 'sumit.gupta@example.com', '9876543267', '2026-07-04', 18000, 'Male'),
+('Chaitali More', '12th', 17, 'Dhule', 'chaitali.m@example.com', '9876543268', '2026-07-04', 20000, 'Female'),
+('Rakesh Yadav', '9th', 14, 'Kanpur', 'rakesh.y@example.com', '9876543269', '2026-07-05', 12000, 'Male'),
+('Sana Qureshi', '10th', 15, 'Malegaon', NULL, '9876543270', '2026-07-05', 15000, 'Female'),
+('Amol Gaikwad', '11th', 16, 'Ahmednagar', 'amol.g@example.com', '9876543271', '2026-07-06', 18000, 'Male'),
+('Payal Jain', '12th', 18, 'Surat', 'payal.jain@example.com', '9876543272', '2026-07-06', 20000, 'Female'),
+('Nitin Chavan', '10th', 15, 'Solapur', NULL, '9876543273', '2026-07-07', 15000, 'Male'),
+('Rupali Kale', '9th', 14, 'Amravati', 'rupali.kale@example.com', '9876543274', '2026-07-07', 12000, 'Female'),
+('Sameer Ansari', '11th', 16, 'Malegaon', 'sameer.a@example.com', '9876543275', '2026-07-08', 18000, 'Male'),
+('Kavita Mishra', '12th', 17, 'Bhopal', NULL, '9876543276', '2026-07-08', 20000, 'Female'),
+('Dipak Sawant', '10th', 15, 'Mumbai', 'dipak.sawant@example.com', '9876543277', '2026-07-09', 15000, 'Male'),
+('Archana Reddy', '11th', 16, 'Hyderabad', 'archana.r@example.com', '9876543278', '2026-07-09', 18000, 'Female'),
+('Pankaj Tiwari', '9th', 14, 'Varanasi', 'pankaj.t@example.com', '9876543279', '2026-07-10', 12000, 'Male'),
+('Seema Joshi', '12th', 17, 'Pune', NULL, '9876543280', '2026-07-10', 20000, 'Female'),
+('Imran Shaikh', '10th', 15, 'Malegaon', 'imran.shaikh@example.com', '9876543281', '2026-07-11', 15000, 'Male'),
+('Monika Patel', '11th', 16, 'Ahmedabad', 'monika.patel@example.com', '9876543282', '2026-07-11', 18000, 'Female'),
+('Sachin Bhosale', '12th', 18, 'Sangli', NULL, '9876543283', '2026-07-12', 20000, 'Male'),
+('Tanuja Deshpande', '9th', 14, 'Nagpur', 'tanuja.d@example.com', '9876543284', '2026-07-12', 12000, 'Female'),
+('Yogesh Jadhav', '10th', 15, 'Aurangabad', 'yogesh.j@example.com', '9876543285', '2026-07-13', 15000, 'Male'),
+('Heena Khan', '11th', 16, 'Malegaon', NULL, '9876543286', '2026-07-13', 18000, 'Female'),
+('Mahesh Kulkarni', '12th', 17, 'Nashik', 'mahesh.k@example.com', '9876543287', '2026-07-14', 20000, 'Male'),
+('Sheetal Verma', '10th', 15, 'Noida', 'sheetal.v@example.com', '9876543288', '2026-07-14', 15000, 'Female'),
+('Umesh Pawar', '9th', 14, 'Satara', 'umesh.pawar@example.com', '9876543289', '2026-07-15', 12000, 'Male'),
+('Roshni Gupta', '11th', 16, 'Delhi', NULL, '9876543290', '2026-07-15', 18000, 'Female'),
+('Salman Qureshi', '12th', 17, 'Malegaon', 'salman.q@example.com', '9876543291', '2026-07-16', 20000, 'Male'),
+('Vandana Nair', '10th', 15, 'Kochi', 'vandana.nair@example.com', '9876543292', '2026-07-16', 15000, 'Female'),
+('Ganesh Shinde', '11th', 16, 'Pune', NULL, '9876543293', '2026-07-17', 18000, 'Male');*/
+-- SELECT * FROM students;
+-- SELECT student_name,fees FROM students 
+-- ORDER BY fees DESC  LIMIT 3;
+-- SELECT student_name,city,age FROM students
+-- ORDER BY city,age DESC;
+-- SELECT student_name,fees,ROUND(fees*0.10,2) AS discounted_fees FROM students;
+-- SELECT student_name,age FROM students
+-- ORDER BY age DESC LIMIT 5;
+-- SELECT student_name,fees FROM students 
+-- ORDER BY fees DESC LIMIT 3;
+-- USE students
+-- SELECT * FROM students;
+-- SELECT * FROM students
+-- ORDER BY student_name;
+-- SELECT student_name,fees,ROUND(fees*0.05,2) AS discounted_fees FROm students;
+-- SELECT student_name,fees,ROUND(fees*0.18,2) AS fees_with_tax FROM students;
+-- SELECt * FROM students 
+-- ORDER BY fees DESC
+-- LIMIT 3 OFFSET 3;
+-- SELECT * FROM students
+-- ORDER BY fees DESC 
+-- LIMIT 3;
+-- SELECT student_name,fees,ROUND(fees*0.10,2) AS discounted FROM students;

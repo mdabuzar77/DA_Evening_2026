@@ -1,0 +1,19 @@
+-- Day 9: Like, Wildcards,null 
+-- USE students;
+-- SELECT * FROM students;
+-- SELECT * FROM students
+-- WHERE student_name LIKE 'A%';
+-- SELECT student_name FROM students
+-- WHERE student_name LIKE '%a%';
+-- SELECT student_name FROM students
+-- WHERE gender IS NULL;
+-- SELECT * FROM students
+-- WHERE student_name LIKE '%a';
+-- SELECT * FROM students 
+-- WHERE student_name LIKE '_a%';
+-- SELECT * FROM students 
+-- WHERE student_name LIKE '%m%';
+-- SELECT * FROM students
+-- WHERE student_name LIKE 'A%';
+-- SELECT * FROM students 
+-- WHERE gender IS NULL;
