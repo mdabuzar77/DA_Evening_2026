@@ -1,0 +1,26 @@
+-- DAY 6 : SELECT, ALIASES, DISTINCT
+-- SHOW DATABASES;
+USE students;
+-- SELECT * FROM students;
+-- SELECT student_name,age FROM students;
+-- SELECT student_name AS name, fees AS course_fees FROM students;
+-- SELECT DISTINCT age FROM students;
+-- SELECT student_name,admission_date FROM students;
+-- SELECT student_name AS lerner, fees AS amount FROM students;
+-- SELECT DISTINCT age FROM students;
+-- ALTER TABLE students ADD city VARCHAR(100) AFTER age;
+-- SELECT * FROM students;
+-- UPDATE students
+-- SET city = 'Mumbai' WHERE student_id = 1;
+-- -- SELECT * FROM students;
+-- UPDATE students SET city = 'Pune' WHERE student_id = 2;
+-- UPDATE students SET city = 'Malegaon' WHERE student_id = 3;
+-- UPDATE students SET city = 'Nashik' WHERE student_id = 4;
+-- UPDATE students SET city = 'Mumbai' WHERE student_id = 5;
+-- UPDATE students SET city = 'Pune' WHERE student_id = 6;
+-- UPDATE students SET city = 'Malegaon' WHERE student_id = 7;
+-- UPDATE students SET city = 'Nashik' WHERE student_id = 8;
+-- UPDATE students SET city = 'Banglore' WHERE student_id = 9;
+-- UPDATE students SET city = 'Banglore' WHERE student_id = 9;
+-- UPDATE students SET city = 'Mumbai' WHERE student_id = 10;
+-- SELECT *FROM students;
