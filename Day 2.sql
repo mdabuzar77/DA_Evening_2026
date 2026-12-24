@@ -1,0 +1,22 @@
+-- Day 2
+-- CREATE DATABASE IF NOT EXISTS student_managment;
+-- USE student_managment;
+-- SELECT database() AS active_database;
+-- SHOW DATABASES;
+-- CREATE DATABASE sales_analysis;
+-- CREATE DATABASE employee_managment;
+-- USE sales_analysis;
+-- SELECT DATABASE() AS active_database;
+-- SHOW DATABASES;
+-- CREATE DATABASE IF NOT EXISTS master_company;
+-- USE master_company;
+-- CREATE TABLE  sales_record(
+-- kaju_sales decimal(10,2),
+-- badam_sales decimal(10,2),
+-- Anjeer_sales decimal(10,2)
+-- );
+-- SELECT * FROM master_company.sales_record;
+-- CREATE DATABASE IF NOT EXISTS library_db;
+-- USE library_db;
+-- SELECT database() AS avtive_database;
+-- SHOW DATABASES;
